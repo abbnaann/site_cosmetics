@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Тест: подбери уход за 2 минуты</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #FDF8F0;
+            color: #3C2A2A;
+            line-height: 1.4;
+        }
+
+        .app {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .screen {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            padding: 2rem 2rem 2.5rem;
+            transition: all 0.2s ease;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* главный экран */
+        .hero {
+            text-align: left;
+        }
+        .hero-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .hero-image {
+            flex: 1.2;
+            min-width: 180px;
+            text-align: center;
+        }
+        .hero-image img {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            border-radius: 1.5rem;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .hero-text {
+            flex: 1;
+            min-width: 200px;
+        }
+        .hero-text h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #9B8A7A;
+        }
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #9B8A7A;
+            margin-bottom: 2rem;
+        }
+
+        /* пастельные кнопки */
+        .btn {
+            display: inline-block;
+            background: #E8D9CC;
+            color: #3C2A2A;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.03);
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: #DDCDBF;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1);
+        }
+        .btn-secondary {
+            background: #F0EAE2;
+            color: #3C2A2A;
+            box-shadow: none;
+        }
+        .btn-secondary:hover {
+            background: #E3D9CF;
+            transform: translateY(-2px);
+        }
+
+        /* вопросы */
+        .question-text {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #e2dcd3;
+            color: #3C2A2A;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .option {
+            background: #fefaf5;
+            border: 1px solid #e7dfd5;
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: #3C2A2A;
+        }
+        .option:hover {
+            background: #fff5ea;
+            border-color: #cbd2af;
+        }
+        .option.selected {
+            background: #e0f0ea;
+            border-color: #B8AFA0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .option-letter {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: #e7ded2;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            color: #3C2A2A;
+        }
+        .option.selected .option-letter {
+            background: #B8AFA0;
+            color: white;
+        }
+        .option-text {
+            font-size: 1rem;
+            line-height: 1.4;
+            flex: 1;
+        }
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        .progress {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #7f7c79;
+        }
+
+        /* страница рекомендаций */
+        .rec-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #3C2A2A;
+            text-align: center;
+        }
+        
+        /* ДВЕ КОЛОНКИ: картинка слева + описание справа */
+        .two-columns {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .image-col {
+            flex: 0 0 280px;
+            text-align: center;
+        }
+        .image-col img {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .desc-col {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        /* БЛОК РЕКОМЕНДАЦИЙ — НА ВСЮ ШИРИНУ */
+        .full-width {
+            width: 100%;
+            margin-top: 0;
+        }
+        .skin-desc {
+            background: #f5f1ea;
+            padding: 1.2rem;
+            border-radius: 1.5rem;
+            line-height: 1.5;
+            color: #3C2A2A;
+        }
+        
+        .product-section {
+            margin-top: 2rem;
+        }
+        .product-section h3 {
+            font-size: 1.5rem;
+            margin: 1.5rem 0 0.8rem;
+            font-weight: 600;
+            color: #3C2A2A;
+        }
+        .product-card {
+            background: white;
+            border: 1px solid #e6ddd2;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .product-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 1rem;
+            background: #f0ede8;
+        }
+        .product-info {
+            flex: 1;
+        }
+        .product-info strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            color: #3C2A2A;
+        }
+        .rec-actions {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        footer {
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 2rem;
+            color: #aaa29a;
+        }
+
+        @media (max-width: 650px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text {
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+            .hero-image img {
+                max-width: 240px;
+            }
+            .screen {
+                padding: 1.5rem;
+            }
+            .question-text {
+                font-size: 1.3rem;
+            }
+            .rec-title {
+                font-size: 1.6rem;
+            }
+            .two-columns {
+                flex-direction: column;
+                align-items: center;
+            }
+            .image-col {
+                flex-basis: auto;
+                width: 100%;
+                max-width: 280px;
+            }
+            .product-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <div id="app-root"></div>
+</div>
+
+<script>
+    // ---------- ВОПРОСЫ ТЕСТА ----------
+    const questions = [
+        {
+            text: "Как чувствует себя твоя кожа после умывания?",
+            options: [
+                { letter: "A", text: "Чувство стянутости и дискомфорта" },
+                { letter: "B", text: "Комфортно, нет неприятных ощущений" },
+                { letter: "C", text: "Жирный блеск, кажется, что есть пленка" },
+                { letter: "D", text: "Шелушения, покраснения, чувствительность" }
+            ]
+        },
+        {
+            text: "Как выглядит твой лоб и нос в середине дня?",
+            options: [
+                { letter: "A", text: "Матовые, без блеска" },
+                { letter: "B", text: "Сильно блестят" },
+                { letter: "C", text: "Блестят, но щеки при этом сухие" },
+                { letter: "D", text: "Покрасневшие, могут шелушиться" }
+            ]
+        },
+        {
+            text: "Как часто появляются несовершенства (прыщи, черные точки)?",
+            options: [
+                { letter: "A", text: "Почти никогда, но кожа шелушится" },
+                { letter: "B", text: "Часто, особенно в Т-зоне" },
+                { letter: "C", text: "Периодически, только в Т-зоне (лоб, нос)" },
+                { letter: "D", text: "Реакция на раздражители, покраснения" }
+            ]
+        },
+        {
+            text: "Оцени реакцию кожи на новую косметику или холодный ветер:",
+            options: [
+                { letter: "A", text: "Шелушится, появляется стянутость" },
+                { letter: "B", text: "Обычно нормально, иногда жирный блеск" },
+                { letter: "C", text: "Щеки краснеют, лоб остаётся жирным" },
+                { letter: "D", text: "Покраснение, жжение, зуд" }
+            ]
+        }
+    ];
+
+    // ---------- РЕКОМЕНДАЦИИ С ТОВАРАМИ ----------
+    const skinData = {
+        "Сухая": {
+            desc: "Сухой коже не хватает липидов и влаги. Она склонна к шелушениям, стянутости и преждевременным морщинам. Ищи в составах: церамиды, масла, сквалан, гиалуроновую кислоту, пантенол. Избегай: спирта, агрессивных кислот, SLS.",
+            care: "Очищение сухой кожи должно быть тщательным, но очень мягким: для демакияжа подойдут средства на масляной основе; для умывания — деликатные пенки; для отшелушивания — скрабы с неагрессивными абразивами и кремовой текстурой.",
+            products: [
+                { category: "1. Умывание и демакияж", items: [
+                    { name: "Мицеллярная вода NATURA SIBERICA Lab biome sensitive", desc: "Мягко очищает, успокаивает, не сушит.", image: "3.jpg" },
+                    { name: "Гель для умывания Bioderma Atoderm", desc: "Интенсивно увлажняет, восстанавливает липидный барьер.", image: "4.jpg" }
+                ]},
+                { category: "2. Тонизирование", items: [
+                    { name: "Восстанавливающий тонер с авокадо Frudia Avocado Essence Toner", desc: "Питает, увлажняет, восстанавливает защитный барьер.", image: "5.jpg" }
+                ]},
+                { category: "3. Увлажнение", items: [
+                    { name: "CeraVe® Увлажняющий крем для сухой и очень сухой кожи лица и тела, 340мл", desc: "Глубокое увлажнение на 24 часа, восстанавливает липидный барьер.", image: "6.jpg" }
+                ]}
+            ]
+        },
+        "Жирная": {
+            desc: "Жирная кожа отличается повышенной активностью сальных желёз, склонна к блеску, расширенным порам и акне. Баланс — ключевая задача. Ищи в составах: ниацинамид, цинк, салициловую кислоту, гликолевую кислоту (низкие %), глину. Избегай: спирта в больших дозах, комедогенных масел.",
+            care: "Очищение пенками с кислотами, мягкие гелевые текстуры. Не пересушивай — это вызывает гиперсекрецию себума. Обязательно увлажнение (легкие флюиды). Матирующие салфетки — ваш друг.",
+            products: [
+                { category: "1. Умывание и демакияж", items: [
+                    { name: "BIODERMA Sebium H2O Мицеллярная вода очищающая для жирной и проблемной кожи лица", desc: "Деликатно очищает, удаляет излишки себума, матирует.", image: "8.jpg" },
+                    { name: "Мягкий отшелушивающий гель для умывания Q+ASalicylic Acid", desc: "Салициловая кислота мягко отшелушивает, борется с несовершенствами.", image: "9.jpg" }
+                ]},
+                { category: "2. Тонизирование", items: [
+                    { name: "Тонер для проблемной кожи лица Skin 1004 MADAGASCAR CENTELLA POREMIZING CLEAR TONER", desc: "Сужение пор, успокоение, контроль выработки себума.", image: "10.jpg" }
+                ]},
+                { category: "3. Увлажнение", items: [
+                    { name: "Увлажняющий крем для лица Christina with Vit. A, E & HA for normal skin", desc: "Легкая текстура, увлажнение, витамины A, E, гиалуроновая кислота.", image: "11.jpg" }
+                ]}
+            ]
+        },
+        "Комбинированная": {
+            desc: "Комбинированная кожа: Т-зона жирная, а щёки нормальные или сухие. Нужен баланс: разные зоны требуют разного подхода. Ищи легкие увлажняющие текстуры, матирующие компоненты для центра лица. Избегай очень тяжёлых кремов.",
+            care: "Двойное очищение: мицеллярная вода или гидрофильное масло + мягкая пенка. Увлажняющий гель для всего лица, а на Т-зону — матирующий праймер или сыворотка с ниацинамидом.",
+            products: [
+                { category: "1. Умывание и демакияж", items: [
+                    { name: "Мицеллярная вода для комбинированной кожи Uriage THERMALE", desc: "Мягко очищает, удаляет загрязнения и излишки себума, не пересушивая.", image: "13.jpg" },
+                    { name: "Пенка для очищения лица Ma:nyo Purifying Cleansing Soda Foam", desc: "Глубокое очищение пор, контроль жирности, свежесть.", image: "14.jpg" }
+                ]},
+                { category: "2. Тонизирование", items: [
+                    { name: "Тоник для лица THE U acids", desc: "Восстанавливает pH баланс, освежает, подготавливает к увлажнению.", image: "15.jpg" }
+                ]},
+                { category: "3. Увлажнение", items: [
+                    { name: "Успокаивающий крем для лица Pyunkang Yul Calming Moisture Barrier Cream", desc: "Успокаивает, восстанавливает барьер, увлажняет без жирного блеска.", image: "16.jpg" }
+                ]}
+            ]
+        },
+        "Чувствительная": {
+            desc: "Чувствительная кожа остро реагирует на внешние факторы: покраснения, шелушения, зуд. Нужен минимализм в уходе, успокаивающие и барьерные компоненты. Ищи: пантенол, аллантоин, центеллу азиатскую, термальную воду. Избегай: отдушек, спирта, кислот в высоких концентрациях, скрабов с частицами.",
+            care: "Очищение — только очень мягкие безсульфатные молочко или пенка. Увлажнение — кремы с керамидами и пантенолом. Солнцезащита — физические фильтры.",
+            products: [
+                { category: "1. Умывание и демакияж", items: [
+                    { name: "Мицеллярная вода Bioderma Sensibio AR Н2О", desc: "Успокаивает, очищает, снимает покраснения, подходит для реактивной кожи.", image: "18.jpg" },
+                    { name: "Очищающая пенка 8.1.8 beauty formula для жирной чувствительной кожи", desc: "Мягко очищает, успокаивает, не пересушивает.", image: "19.jpg" }
+                ]},
+                { category: "2. Тонизирование", items: [
+                    { name: "Тонер для чувствительной кожи лица RNW DER. MOISTAY Soothing Skin Toner", desc: "Увлажняет, успокаивает, восстанавливает защитный барьер.", image: "20.jpg" }
+                ]},
+                { category: "3. Увлажнение", items: [
+                    { name: "Увлажняющий крем для кожи с покраснениями и розацеа Bioderma Sensibio AR+ cream", desc: "Уменьшает покраснения, увлажняет, укрепляет капилляры.", image: "21.jpg" }
+                ]}
+            ]
+        },
+        "Нормальная": {
+            desc: "Нормальная кожа — сбалансированный тип без выраженных проблем. Главная задача — сохранить здоровье и увлажнение. Ищи антиоксиданты, легкие увлажняющие компоненты, мягкие отшелушивающие средства. Избегай агрессивных продуктов, чтобы не нарушить баланс.",
+            care: "Очищение — мягкие пенки или гели. Увлажнение — лёгкие кремы или эмульсии. Раз в неделю — мягкий энзимный пилинг. Поддерживающая косметика с витаминами.",
+            products: [
+                { category: "1. Умывание и демакияж", items: [
+                    { name: "Мицеллярная вода для нормальной и чувствительной кожи LIBREDERM miceclean sense", desc: "Мягко очищает, освежает, не нарушает защитный барьер.", image: "23.jpg" },
+                    { name: "Очищающая пенка для снятия макияжа EAU THERMALE AVENE mousse nettoyante", desc: "Нежная пенка, успокаивает, подходит для ежедневного использования.", image: "24.jpg" }
+                ]},
+                { category: "2. Тонизирование", items: [
+                    { name: "Укрепляющий антистрессовый тонер на основе Винограда Pulanna Skin Firming", desc: "Тонизирует, укрепляет, придает сияние, защищает от стресса.", image: "25.jpg" }
+                ]},
+                { category: "3. Увлажнение", items: [
+                    { name: "Крем для лица освежающий COSRX Refresh AHA BHA Vitamin C", desc: "Освежает, мягко отшелушивает, придает сияние, увлажняет.", image: "26.jpg" }
+                ]}
+            ]
+        }
+    };
+
+    let currentScreen = 'intro';
+    let currentQuestionIndex = 0;
+    let userAnswers = [];
+    let computedSkinType = null;
+    const root = document.getElementById('app-root');
+
+    function getSkinTypeFromAnswers(answers) {
+        const counts = { A: 0, B: 0, C: 0, D: 0 };
+        answers.forEach(l => counts[l]++);
+        if (counts.A >= 3) return "Сухая";
+        if (counts.B >= 3) return "Жирная";
+        if (counts.C >= 3) return "Комбинированная";
+        if (counts.D >= 3) return "Чувствительная";
+        const allOneOrTwo = Object.values(counts).every(c => c === 1 || c === 2);
+        if (allOneOrTwo) return "Нормальная";
+        let maxCount = 0, maxType = "Сухая";
+        for (let [letter, count] of Object.entries(counts)) {
+            if (count > maxCount) { maxCount = count; maxType = letter; }
+        }
+        if (maxType === "A") return "Сухая";
+        if (maxType === "B") return "Жирная";
+        if (maxType === "C") return "Комбинированная";
+        return "Чувствительная";
+    }
+
+    function renderIntro() {
+        return `
+            <div class="screen hero">
+                <div class="hero-container">
+                    <div class="hero-image">
+                        <img src="1.jpg" alt="Уход за кожей" onerror="this.src='https://placehold.co/388x598?text=Фото+1.jpg'">
+                    </div>
+                    <div class="hero-text">
+                        <h1>Подбери уход за 2 минуты</h1>
+                        <p>Пройди тест и получи персонализированную подборку средств</p>
+                        <button class="btn" id="start-test-btn">Определить тип кожи →</button>
+                        <footer>4 вопроса • рекомендации по уходу</footer>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderQuiz() {
+        const q = questions[currentQuestionIndex];
+        const currentAnswer = userAnswers[currentQuestionIndex] || null;
+        const optionsHtml = q.options.map(opt => {
+            const isSelected = (currentAnswer === opt.letter);
+            return `
+                <div class="option ${isSelected ? 'selected' : ''}" data-letter="${opt.letter}">
+                    <div class="option-letter">${opt.letter}</div>
+                    <div class="option-text">${opt.text}</div>
+                </div>
+            `;
+        }).join('');
+        const isLast = currentQuestionIndex === questions.length - 1;
+        const nextBtnText = isLast ? "Завершить тест" : "Следующий вопрос";
+        return `
+            <div class="screen">
+                <div class="progress">Вопрос ${currentQuestionIndex+1} из ${questions.length}</div>
+                <div class="question-text">${q.text}</div>
+                <div class="options" id="options-container">
+                    ${optionsHtml}
+                </div>
+                <div class="quiz-nav">
+                    <button class="btn btn-secondary" id="quiz-prev" ${currentQuestionIndex === 0 ? 'disabled style="opacity:0.4"' : ''}>← Назад</button>
+                    <button class="btn" id="quiz-next">${nextBtnText}</button>
+                </div>
+            </div>
+        `;
+    }
+
+    // ДЛЯ СУХОЙ КОЖИ
+    function renderDrySkinRecommendation(skinType) {
+        const data = skinData[skinType];
+        if (!data) return `<div>Ошибка: нет данных для типа ${skinType}</div>`;
+        
+        let productsHtml = '';
+        if (data.products && Array.isArray(data.products) && data.products[0].category) {
+            for (let cat of data.products) {
+                productsHtml += `<h3>${cat.category}</h3>`;
+                for (let item of cat.items) {
+                    productsHtml += `
+                        <div class="product-card">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/80x80?text=Нет+фото'">
+                            <div class="product-info">
+                                <strong>${item.name}</strong>
+                                <div>${item.desc}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        } else {
+            productsHtml = data.products.map(p => `
+                <div class="product-card">
+                    <div class="product-info">
+                        <strong>${p.name}</strong>
+                        <div>${p.desc}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        return `
+            <div class="screen">
+                <div class="rec-title">У вас ${skinType.toLowerCase()} кожа лица</div>
+                
+                <div class="two-columns">
+                    <div class="image-col">
+                        <img src="2.jpg" alt="Уход за сухой кожей" onerror="this.src='https://placehold.co/280x280?text=2.jpg'">
+                    </div>
+                    <div class="desc-col">
+                        <div class="skin-desc">
+                            <p>${data.desc}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="full-width">
+                    <div class="skin-desc" style="background:#f3f0ea;">
+                        <strong>Рекомендации по уходу:</strong><br>${data.care}
+                    </div>
+                </div>
+                
+                <div class="product-section">
+                    ${productsHtml}
+                </div>
+                <div class="rec-actions">
+                    <button class="btn" id="restart-test">Пройти тест заново</button>
+                </div>
+                <footer>Подобрано индивидуально под ваш тип кожи</footer>
+            </div>
+        `;
+    }
+
+    // ДЛЯ ЖИРНОЙ КОЖИ
+    function renderOilySkinRecommendation(skinType) {
+        const data = skinData[skinType];
+        if (!data) return `<div>Ошибка: нет данных для типа ${skinType}</div>`;
+        
+        let productsHtml = '';
+        if (data.products && Array.isArray(data.products) && data.products[0].category) {
+            for (let cat of data.products) {
+                productsHtml += `<h3>${cat.category}</h3>`;
+                for (let item of cat.items) {
+                    productsHtml += `
+                        <div class="product-card">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/80x80?text=Нет+фото'">
+                            <div class="product-info">
+                                <strong>${item.name}</strong>
+                                <div>${item.desc}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        } else {
+            productsHtml = data.products.map(p => `
+                <div class="product-card">
+                    <div class="product-info">
+                        <strong>${p.name}</strong>
+                        <div>${p.desc}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        return `
+            <div class="screen">
+                <div class="rec-title">У вас ${skinType.toLowerCase()} кожа лица</div>
+                
+                <div class="two-columns">
+                    <div class="image-col">
+                        <img src="7.jpg" alt="Уход за жирной кожей" onerror="this.src='https://placehold.co/280x280?text=7.jpg'">
+                    </div>
+                    <div class="desc-col">
+                        <div class="skin-desc">
+                            <p>${data.desc}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="full-width">
+                    <div class="skin-desc" style="background:#f3f0ea;">
+                        <strong>Рекомендации по уходу:</strong><br>${data.care}
+                    </div>
+                </div>
+                
+                <div class="product-section">
+                    ${productsHtml}
+                </div>
+                <div class="rec-actions">
+                    <button class="btn" id="restart-test">Пройти тест заново</button>
+                </div>
+                <footer>Подобрано индивидуально под ваш тип кожи</footer>
+            </div>
+        `;
+    }
+
+    // ДЛЯ КОМБИНИРОВАННОЙ КОЖИ
+    function renderCombinedSkinRecommendation(skinType) {
+        const data = skinData[skinType];
+        if (!data) return `<div>Ошибка: нет данных для типа ${skinType}</div>`;
+        
+        let productsHtml = '';
+        if (data.products && Array.isArray(data.products) && data.products[0].category) {
+            for (let cat of data.products) {
+                productsHtml += `<h3>${cat.category}</h3>`;
+                for (let item of cat.items) {
+                    productsHtml += `
+                        <div class="product-card">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/80x80?text=Нет+фото'">
+                            <div class="product-info">
+                                <strong>${item.name}</strong>
+                                <div>${item.desc}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        } else {
+            productsHtml = data.products.map(p => `
+                <div class="product-card">
+                    <div class="product-info">
+                        <strong>${p.name}</strong>
+                        <div>${p.desc}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        return `
+            <div class="screen">
+                <div class="rec-title">У вас ${skinType.toLowerCase()} кожа лица</div>
+                
+                <div class="two-columns">
+                    <div class="image-col">
+                        <img src="12.jpg" alt="Уход за комбинированной кожей" onerror="this.src='https://placehold.co/280x280?text=12.jpg'">
+                    </div>
+                    <div class="desc-col">
+                        <div class="skin-desc">
+                            <p>${data.desc}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="full-width">
+                    <div class="skin-desc" style="background:#f3f0ea;">
+                        <strong>Рекомендации по уходу:</strong><br>${data.care}
+                    </div>
+                </div>
+                
+                <div class="product-section">
+                    ${productsHtml}
+                </div>
+                <div class="rec-actions">
+                    <button class="btn" id="restart-test">Пройти тест заново</button>
+                </div>
+                <footer>Подобрано индивидуально под ваш тип кожи</footer>
+            </div>
+        `;
+    }
+
+    // ДЛЯ ЧУВСТВИТЕЛЬНОЙ КОЖИ
+    function renderSensitiveSkinRecommendation(skinType) {
+        const data = skinData[skinType];
+        if (!data) return `<div>Ошибка: нет данных для типа ${skinType}</div>`;
+        
+        let productsHtml = '';
+        if (data.products && Array.isArray(data.products) && data.products[0].category) {
+            for (let cat of data.products) {
+                productsHtml += `<h3>${cat.category}</h3>`;
+                for (let item of cat.items) {
+                    productsHtml += `
+                        <div class="product-card">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/80x80?text=Нет+фото'">
+                            <div class="product-info">
+                                <strong>${item.name}</strong>
+                                <div>${item.desc}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        } else {
+            productsHtml = data.products.map(p => `
+                <div class="product-card">
+                    <div class="product-info">
+                        <strong>${p.name}</strong>
+                        <div>${p.desc}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        return `
+            <div class="screen">
+                <div class="rec-title">У вас ${skinType.toLowerCase()} кожа лица</div>
+                
+                <div class="two-columns">
+                    <div class="image-col">
+                        <img src="17.jpg" alt="Уход за чувствительной кожей" onerror="this.src='https://placehold.co/280x280?text=17.jpg'">
+                    </div>
+                    <div class="desc-col">
+                        <div class="skin-desc">
+                            <p>${data.desc}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="full-width">
+                    <div class="skin-desc" style="background:#f3f0ea;">
+                        <strong>Рекомендации по уходу:</strong><br>${data.care}
+                    </div>
+                </div>
+                
+                <div class="product-section">
+                    ${productsHtml}
+                </div>
+                <div class="rec-actions">
+                    <button class="btn" id="restart-test">Пройти тест заново</button>
+                </div>
+                <footer>Подобрано индивидуально под ваш тип кожи</footer>
+            </div>
+        `;
+    }
+
+    // ДЛЯ НОРМАЛЬНОЙ КОЖИ
+    function renderNormalSkinRecommendation(skinType) {
+        const data = skinData[skinType];
+        if (!data) return `<div>Ошибка: нет данных для типа ${skinType}</div>`;
+        
+        let productsHtml = '';
+        if (data.products && Array.isArray(data.products) && data.products[0].category) {
+            for (let cat of data.products) {
+                productsHtml += `<h3>${cat.category}</h3>`;
+                for (let item of cat.items) {
+                    productsHtml += `
+                        <div class="product-card">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/80x80?text=Нет+фото'">
+                            <div class="product-info">
+                                <strong>${item.name}</strong>
+                                <div>${item.desc}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        } else {
+            productsHtml = data.products.map(p => `
+                <div class="product-card">
+                    <div class="product-info">
+                        <strong>${p.name}</strong>
+                        <div>${p.desc}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        return `
+            <div class="screen">
+                <div class="rec-title">У вас ${skinType.toLowerCase()} кожа лица</div>
+                
+                <div class="two-columns">
+                    <div class="image-col">
+                        <img src="22.jpg" alt="Уход за нормальной кожей" onerror="this.src='https://placehold.co/280x280?text=22.jpg'">
+                    </div>
+                    <div class="desc-col">
+                        <div class="skin-desc">
+                            <p>${data.desc}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="full-width">
+                    <div class="skin-desc" style="background:#f3f0ea;">
+                        <strong>Рекомендации по уходу:</strong><br>${data.care}
+                    </div>
+                </div>
+                
+                <div class="product-section">
+                    ${productsHtml}
+                </div>
+                <div class="rec-actions">
+                    <button class="btn" id="restart-test">Пройти тест заново</button>
+                </div>
+                <footer>Подобрано индивидуально под ваш тип кожи</footer>
+            </div>
+        `;
+    }
+
+    function renderRecommendation(skinType) {
+        if (skinType === "Сухая") {
+            return renderDrySkinRecommendation(skinType);
+        } else if (skinType === "Жирная") {
+            return renderOilySkinRecommendation(skinType);
+        } else if (skinType === "Комбинированная") {
+            return renderCombinedSkinRecommendation(skinType);
+        } else if (skinType === "Чувствительная") {
+            return renderSensitiveSkinRecommendation(skinType);
+        } else {
+            return renderNormalSkinRecommendation(skinType);
+        }
+    }
+
+    function render() {
+        if (currentScreen === 'intro') {
+            root.innerHTML = renderIntro();
+            const startBtn = document.getElementById('start-test-btn');
+            if (startBtn) startBtn.addEventListener('click', startQuiz);
+        } 
+        else if (currentScreen === 'quiz') {
+            root.innerHTML = renderQuiz();
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    const letter = opt.getAttribute('data-letter');
+                    userAnswers[currentQuestionIndex] = letter;
+                    render();
+                });
+            });
+            const prevBtn = document.getElementById('quiz-prev');
+            if (prevBtn) prevBtn.addEventListener('click', () => {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    render();
+                }
+            });
+            const nextBtn = document.getElementById('quiz-next');
+            if (nextBtn) nextBtn.addEventListener('click', () => {
+                if (!userAnswers[currentQuestionIndex]) {
+                    alert("Пожалуйста, выберите вариант ответа");
+                    return;
+                }
+                if (currentQuestionIndex === questions.length - 1) {
+                    computedSkinType = getSkinTypeFromAnswers(userAnswers);
+                    currentScreen = 'recommend';
+                    render();
+                } else {
+                    currentQuestionIndex++;
+                    render();
+                }
+            });
+        }
+        else if (currentScreen === 'recommend') {
+            if (!computedSkinType) computedSkinType = getSkinTypeFromAnswers(userAnswers);
+            root.innerHTML = renderRecommendation(computedSkinType);
+            const restartBtn = document.getElementById('restart-test');
+            if (restartBtn) restartBtn.addEventListener('click', () => {
+                resetTest();
+                currentScreen = 'intro';
+                render();
+            });
+        }
+    }
+
+    function startQuiz() {
+        resetTest();
+        currentScreen = 'quiz';
+        render();
+    }
+
+    function resetTest() {
+        currentQuestionIndex = 0;
+        userAnswers = [];
+        computedSkinType = null;
+    }
+
+    render();
+</script>
+</body>
+</html>
